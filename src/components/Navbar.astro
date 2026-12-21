@@ -1,0 +1,125 @@
+---
+import LanguageSwitch from './LanguageSwitch.astro';
+import { localizePath, navLabels, stripLangPrefix, uiStrings, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const basePath = stripLangPrefix(Astro.url.pathname);
+const labels = navLabels[lang];
+const t = uiStrings[lang];
+
+const navItems = [
+  { label: labels.about, baseHref: '/about' },
+  { label: labels.work, baseHref: '/work' },
+  { label: labels.music, baseHref: '/music' },
+  { label: labels.notes, baseHref: '/notes' },
+  { label: labels.contact, baseHref: '/contact' },
+];
+
+const isActive = (baseHref: string) =>
+  basePath === baseHref || (baseHref !== '/' && basePath.startsWith(`${baseHref}/`));
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href={localizePath('/', lang)} aria-label="RAFA. Home">
+      RAFA<span class="wordmark__dot">.</span>
+    </a>
+
+    <nav class="nav-desktop" aria-label="Primary navigation">
+      <ul class="nav-list">
+        {
+          navItems.map((item) => (
+            <li>
+              <a
+                class="nav-link"
+                href={localizePath(item.baseHref, lang)}
+                aria-current={isActive(item.baseHref) ? 'page' : undefined}
+              >
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+      <LanguageSwitch lang={lang} />
+    </nav>
+
+    <button
+      class="nav-toggle"
+      type="button"
+      aria-expanded="false"
+      aria-controls="mobile-nav-drawer"
+      data-nav-toggle
+      data-menu-label={t.menu}
+      data-close-label={t.close}
+    >
+      {t.menu}
+    </button>
+  </div>
+
+  <div class="nav-drawer" id="mobile-nav-drawer" data-open="false" hidden>
+    <div class="container stack">
+      <nav aria-label="Mobile navigation">
+        <ul class="nav-list">
+          {
+            navItems.map((item) => (
+              <li>
+                <a
+                  class="nav-link"
+                  href={localizePath(item.baseHref, lang)}
+                  aria-current={isActive(item.baseHref) ? 'page' : undefined}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ))
+          }
+        </ul>
+      </nav>
+      <div>
+        <LanguageSwitch lang={lang} />
+      </div>
+    </div>
+  </div>
+</header>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+  const drawer = document.getElementById('mobile-nav-drawer');
+
+  if (toggle && drawer) {
+    const menuLabel = toggle.dataset.menuLabel ?? 'Menu';
+    const closeLabel = toggle.dataset.closeLabel ?? 'Close';
+
+    const setOpen = (open: boolean) => {
+      toggle.setAttribute('aria-expanded', String(open));
+      drawer.setAttribute('data-open', String(open));
+      drawer.hidden = !open;
+      toggle.textContent = open ? closeLabel : menuLabel;
+    };
+
+    toggle.addEventListener('click', () => {
+      const isOpen = toggle.getAttribute('aria-expanded') === 'true';
+      setOpen(!isOpen);
+    });
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+        setOpen(false);
+        toggle.focus();
+      }
+    });
+
+    drawer.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (toggle.getAttribute('aria-expanded') === 'true') {
+          setOpen(false);
+        }
+      });
+    });
+  }
+</script>

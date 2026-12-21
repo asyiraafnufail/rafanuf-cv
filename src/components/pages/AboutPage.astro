@@ -1,0 +1,67 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+---
+
+<BaseLayout
+  lang={lang}
+  title={isId ? 'Tentang — RAFA.' : 'About — RAFA.'}
+  description={isId ? 'Biografi, pendidikan, minat, dan tools Rafa.' : 'Biography, education, interests, and tools.'}
+>
+  <section class="page-header">
+    <div class="container stack stack--lg">
+      <SectionLabel index="01" label={isId ? 'Tentang' : 'About'} />
+      <h1>{isId ? 'Tentang RAFA.' : 'About RAFA.'}</h1>
+      <p class="page-header__lead">
+        {
+          isId
+            ? 'Ruang ini memperkenalkan Rafa secara jujur sebagai mahasiswa IT, music producer/DJ, dan eksplorer kreatif yang masih terus belajar dan berkarya.'
+            : 'An honest introduction to Rafa as an IT student, music producer/DJ, and creative explorer learning and making in progress.'
+        }
+      </p>
+      <span class="placeholder-tag">
+        {isId ? '[Placeholder — menunggu konfirmasi biografi pemilik]' : '[Placeholder — awaiting owner biography]'}
+      </span>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack stack--lg">
+      <SectionLabel index="A" label={isId ? 'Profil & Pendidikan' : 'Profile & Education'} />
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-row__label">{isId ? 'Nama Publik' : 'Public Name'}</span>
+          <span>RAFA. <span class="placeholder-tag">[Placeholder: Full Name]</span></span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">{isId ? 'Fokus' : 'Focus'}</span>
+          <span>{isId ? 'Teknologi, Musik, & Eksplorasi Kreatif' : 'Technology, Music & Creative Exploration'}</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">{isId ? 'Pendidikan' : 'Education'}</span>
+          <span class="placeholder-tag">[Placeholder: University / Program]</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">{isId ? 'Lokasi' : 'Location'}</span>
+          <span class="placeholder-tag">[Placeholder: City / Country]</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">{isId ? 'Tools & Skill' : 'Tools & Skills'}</span>
+          <span class="placeholder-tag">[Placeholder: Confirmed tools & stack]</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">{isId ? 'Linimasa' : 'Timeline'}</span>
+          <span class="placeholder-tag">[Placeholder: Milestones & activities]</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

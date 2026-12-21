@@ -1,0 +1,328 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../SectionLabel.astro';
+import ProjectCard from '../ProjectCard.astro';
+import { localizePath, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+
+const projects = await getCollection('projects');
+const featuredProjects = projects.filter((p) => p.data.featured).slice(0, 3);
+const leadProject = featuredProjects[0];
+const sideProjects = featuredProjects.slice(1, 3);
+
+const notes = (await getCollection('notes')).slice(0, 3);
+---
+
+<BaseLayout
+  lang={lang}
+  title={
+    isId
+      ? 'RAFA. — Making things. Making sounds. Making sense.'
+      : 'RAFA. — Making things. Making sounds. Making sense.'
+  }
+  description={
+    isId
+      ? 'Ruang digital personal di persimpangan teknologi, musik, dan eksplorasi kreatif.'
+      : 'Personal digital space at the intersection of technology, music, and creative exploration.'
+  }
+>
+  <!-- 1. Hero -->
+  <section class="hero" aria-label="Hero">
+    <div class="container hero__grid">
+      <div class="hero__content">
+        <SectionLabel
+          index="00"
+          label={isId ? 'rafanuf.cv · Ruang Digital Personal' : 'rafanuf.cv · Personal Digital Space'}
+        />
+        <h1 class="hero__title">
+          HELLO, I'M RAFA<span class="hero__accent">.</span>
+        </h1>
+        <p class="hero__lead">
+          {
+            isId
+              ? 'Making things. Making sounds. Making sense. Ruang digital personal di persimpangan teknologi, musik, dan eksplorasi kreatif.'
+              : 'Making things. Making sounds. Making sense. A personal space at the intersection of technology, music, and creative exploration.'
+          }
+        </p>
+        <p class="bilingual-note" lang={isId ? 'en' : 'id'}>
+          {
+            isId
+              ? 'A personal digital space at the intersection of technology, music, and creative exploration.'
+              : 'Ruang digital personal di persimpangan teknologi, musik, dan eksplorasi kreatif.'
+          }
+        </p>
+        <div class="hero__meta">
+          <span class="mono">IT Student · Music Producer / DJ</span>
+          <span class="placeholder-tag">{isId ? '[Placeholder: Lokasi]' : '[Placeholder: Location]'}</span>
+        </div>
+      </div>
+
+      <figure class="hero__visual">
+        <div class="hero__figure">
+          <img
+            src="/images/abstract-study-01.svg"
+            alt="Abstract geometric architectural shadow composition in paper, ink, concrete, and signal"
+            width="1200"
+            height="900"
+            decoding="async"
+            loading="eager"
+          />
+        </div>
+        <figcaption class="hero__caption">
+          <span>Fig. 01 — Abstract Study</span>
+          <span>Placeholder Visual</span>
+        </figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="container"><hr class="divider" /></div>
+
+  <!-- 2. Introduction -->
+  <section class="section" aria-labelledby="intro-heading">
+    <div class="container asymmetric-split">
+      <div class="stack">
+        <SectionLabel index="01" label={isId ? 'Pengantar' : 'Introduction'} />
+        <span class="placeholder-tag">
+          {isId ? '[Placeholder: Bio & Universitas]' : '[Placeholder: Bio & University]'}
+        </span>
+      </div>
+      <div class="stack stack--lg">
+        <h2 id="intro-heading" class="intro-statement">
+          {
+            isId
+              ? 'Ruang independen untuk belajar secara terbuka, membangun eksperimen web, dan mendokumentasikan irisan antara kode dan suara.'
+              : 'An independent space for learning in public, building web experiments, and documenting the quiet overlap between code and sound.'
+          }
+        </h2>
+        <p class="muted">
+          {
+            isId
+              ? 'Alih-alih template CV generik, situs ini dirancang seperti jurnal editorial kecil. Biografi, pendidikan, dan tools yang terverifikasi akan ditambahkan setelah dikonfirmasi.'
+              : 'Instead of a generic CV template, this site is structured like a small editorial journal. Verified biography, education details, and tools will be published once confirmed.'
+          }
+        </p>
+        <div>
+          <a class="btn btn--link" href={localizePath('/about', lang)}>
+            {isId ? 'Selengkapnya tentang Rafa →' : 'More about Rafa →'}
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><hr class="divider" /></div>
+
+  <!-- 3. Selected Works -->
+  <section class="section" aria-labelledby="works-heading">
+    <div class="container stack stack--lg">
+      <div class="section-header">
+        <div class="stack">
+          <SectionLabel index="02" label={isId ? 'Karya Pilihan' : 'Selected Works'} />
+          <h2 id="works-heading">{isId ? 'Proyek & Eksperimen.' : 'Projects & Experiments.'}</h2>
+        </div>
+        <a class="btn btn--link" href={localizePath('/work', lang)}>
+          {isId ? 'Lihat semua karya →' : 'View all work →'}
+        </a>
+      </div>
+
+      <div class="works-grid">
+        {
+          leadProject && (
+            <div class="works-grid__lead">
+              <ProjectCard
+                title={isId ? leadProject.data.titleId : leadProject.data.title}
+                category={isId ? leadProject.data.categoryId : leadProject.data.category}
+                year={leadProject.data.year}
+                summary={isId ? leadProject.data.summaryId : leadProject.data.summary}
+                href={localizePath(`/work/${leadProject.id}`, lang)}
+                image={leadProject.data.image}
+                imageAlt={leadProject.data.imageAlt}
+                isPlaceholder={leadProject.data.isPlaceholder}
+              />
+            </div>
+          )
+        }
+
+        <div class="works-grid__side">
+          {
+            sideProjects.map((project) => (
+              <ProjectCard
+                title={isId ? project.data.titleId : project.data.title}
+                category={isId ? project.data.categoryId : project.data.category}
+                year={project.data.year}
+                summary={isId ? project.data.summaryId : project.data.summary}
+                href={localizePath(`/work/${project.id}`, lang)}
+                image={project.data.image}
+                imageAlt={project.data.imageAlt}
+                isPlaceholder={project.data.isPlaceholder}
+              />
+            ))
+          }
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><hr class="divider" /></div>
+
+  <!-- 4. Two Creative Worlds -->
+  <section class="section" aria-labelledby="worlds-heading">
+    <div class="container stack stack--lg">
+      <div class="stack">
+        <SectionLabel index="03" label={isId ? 'Dua Dunia Kreatif' : 'Two Creative Worlds'} />
+        <h2 id="worlds-heading">{isId ? 'Teknologi & Suara.' : 'Technology & Sound.'}</h2>
+      </div>
+
+      <div class="worlds-grid">
+        <article class="world-panel world-panel--paper">
+          <div class="stack">
+            <span class="section-label">
+              <span class="section-label__index">A</span>
+              <span>{isId ? 'Teknologi' : 'Technology'}</span>
+            </span>
+            <h3>
+              {
+                isId
+                  ? 'Membangun di web & belajar secara bertahap.'
+                  : 'Building on the web & learning in progress.'
+              }
+            </h3>
+            <p class="muted">
+              {
+                isId
+                  ? 'Proyek perangkat lunak, studi antarmuka, dan catatan eksplorasi web serta perkuliahan IT.'
+                  : 'Software projects, interface studies, and notes from exploring modern web development and IT coursework.'
+              }
+            </p>
+          </div>
+          <div class="world-panel__actions">
+            <a class="btn btn--primary" href={localizePath('/work', lang)}>
+              {isId ? 'Lihat Karya' : 'Explore Work'}
+            </a>
+            <a class="btn btn--link" href={localizePath('/notes', lang)}>
+              {isId ? 'Baca Catatan →' : 'Read Notes →'}
+            </a>
+          </div>
+        </article>
+
+        <article class="world-panel world-panel--ink">
+          <div class="stack">
+            <span class="section-label">
+              <span class="section-label__index">B</span>
+              <span>{isId ? 'Suara' : 'Sound'}</span>
+            </span>
+            <h3>
+              {
+                isId
+                  ? 'Produksi musik, DJ set & arah sonik.'
+                  : 'Music production, DJ sets & sonic direction.'
+              }
+            </h3>
+            <p class="muted">
+              {
+                isId
+                  ? 'Ringkasan singkat tersedia di sini. Identitas artis, portofolio DJ, rilisan, remix, dan booking dikelola terpisah di CANkZ.'
+                  : 'A brief overview lives here. The full artist identity, DJ portfolio, releases, remixes, and bookings live separately on CANkZ.'
+              }
+            </p>
+          </div>
+          <div class="world-panel__actions">
+            <a
+              class="btn btn--ghost"
+              href="https://cankz.web.id"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {isId ? 'Kunjungi CANkZ ↗' : 'Visit CANkZ ↗'}
+            </a>
+            <a class="btn btn--link" href={localizePath('/music', lang)}>
+              {isId ? 'Ringkasan Musik →' : 'Music Overview →'}
+            </a>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <div class="container"><hr class="divider" /></div>
+
+  <!-- 5. Notes & Journal -->
+  <section class="section" aria-labelledby="notes-heading">
+    <div class="container stack stack--lg">
+      <div class="section-header">
+        <div class="stack">
+          <SectionLabel index="04" label={isId ? 'Catatan & Jurnal' : 'Notes & Journal'} />
+          <h2 id="notes-heading">{isId ? 'Catatan Belajar Terbaru.' : 'Recent Learning Notes.'}</h2>
+        </div>
+        <a class="btn btn--link" href={localizePath('/notes', lang)}>
+          {isId ? 'Semua catatan →' : 'All notes →'}
+        </a>
+      </div>
+
+      <div class="notes-list">
+        {
+          notes.map((note) => (
+            <a class="note-row" href={localizePath(`/notes/${note.id}`, lang)}>
+              <span class="note-row__meta">
+                {note.data.date} · {isId ? note.data.categoryId : note.data.category}
+              </span>
+              <span class="note-row__title">{isId ? note.data.titleId : note.data.title}</span>
+              <span class="note-row__status">
+                {note.data.isPlaceholder && <span class="placeholder-tag">[Placeholder]</span>}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. Contact -->
+  <section class="contact-band" aria-labelledby="contact-heading">
+    <div class="container asymmetric-split">
+      <div class="stack">
+        <SectionLabel index="05" label={isId ? 'Kontak' : 'Contact'} />
+        <span class="placeholder-tag">
+          {isId ? '[Placeholder: Email & URL Sosial]' : '[Placeholder: Email & Social URLs]'}
+        </span>
+      </div>
+      <div class="stack stack--lg">
+        <h2 id="contact-heading">
+          {
+            isId
+              ? 'Terbuka untuk kolaborasi, diskusi, dan proyek kreatif yang relevan.'
+              : 'Open for collaborations, conversations, and creative projects.'
+          }
+        </h2>
+        <p class="bilingual-note" lang={isId ? 'en' : 'id'}>
+          {
+            isId
+              ? 'Open for collaborations, conversations, and creative projects.'
+              : 'Terbuka untuk kolaborasi, diskusi, dan proyek kreatif yang relevan.'
+          }
+        </p>
+        <div class="contact-band__actions">
+          <a class="btn btn--primary" href={localizePath('/contact', lang)}>
+            {isId ? 'Hubungi' : 'Get in Touch'}
+          </a>
+          <a
+            class="btn btn--ghost"
+            href="https://cankz.web.id"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            CANkZ Bookings ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

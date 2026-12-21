@@ -1,0 +1,39 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { localizePath, uiStrings, type Lang } from '../../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'notes'>;
+  lang?: Lang;
+}
+
+const { entry, lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const t = uiStrings[lang];
+const { Content } = await render(entry);
+const title = isId ? entry.data.titleId : entry.data.title;
+const category = isId ? entry.data.categoryId : entry.data.category;
+const summary = isId ? entry.data.summaryId : entry.data.summary;
+---
+
+<BaseLayout lang={lang} title={`${title} — RAFA.`} description={summary} ogType="article">
+  <section class="page-header">
+    <div class="container stack stack--lg">
+      <a class="btn btn--link" href={localizePath('/notes', lang)}>{t.backToNotes}</a>
+      <SectionLabel index={entry.data.date} label={category} />
+      <h1>{title}</h1>
+      <p class="page-header__lead">{summary}</p>
+      {entry.data.isPlaceholder && <span class="placeholder-tag">{t.placeholderNotice}</span>}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="prose">
+        <Content />
+      </div>
+    </div>
+  </section>
+</BaseLayout>

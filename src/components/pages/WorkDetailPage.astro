@@ -1,0 +1,95 @@
+---
+import { render, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { localizePath, uiStrings, type Lang } from '../../i18n/ui';
+
+interface Props {
+  entry: CollectionEntry<'projects'>;
+  lang?: Lang;
+}
+
+const { entry, lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const t = uiStrings[lang];
+const { Content } = await render(entry);
+const title = isId ? entry.data.titleId : entry.data.title;
+const category = isId ? entry.data.categoryId : entry.data.category;
+const summary = isId ? entry.data.summaryId : entry.data.summary;
+---
+
+<BaseLayout
+  lang={lang}
+  title={`${title} — RAFA.`}
+  description={summary}
+  ogType="article"
+  ogImage={entry.data.image}
+  ogImageAlt={entry.data.imageAlt}
+>
+  <section class="page-header">
+    <div class="container stack stack--lg">
+      <a class="btn btn--link" href={localizePath('/work', lang)}>{t.backToWork}</a>
+      <SectionLabel index={entry.data.year} label={category} />
+      <h1>{title}</h1>
+      <p class="page-header__lead">{summary}</p>
+      {entry.data.isPlaceholder && <span class="placeholder-tag">{t.placeholderNotice}</span>}
+
+      <div class="detail-meta">
+        <div class="detail-meta__item">
+          <span class="detail-meta__label">{isId ? 'Kategori' : 'Category'}</span>
+          <span>{category}</span>
+        </div>
+        <div class="detail-meta__item">
+          <span class="detail-meta__label">{isId ? 'Tahun' : 'Year'}</span>
+          <span>{entry.data.year}</span>
+        </div>
+        <div class="detail-meta__item">
+          <span class="detail-meta__label">Status</span>
+          <span>{entry.data.status}</span>
+        </div>
+        {
+          entry.data.stack.length > 0 && (
+            <div class="detail-meta__item">
+              <span class="detail-meta__label">Stack</span>
+              <span>{entry.data.stack.join(' · ')}</span>
+            </div>
+          )
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack stack--lg">
+      <figure class="detail-figure">
+        <img
+          src={entry.data.image}
+          alt={entry.data.imageAlt}
+          width="1200"
+          height="900"
+          decoding="async"
+          loading="lazy"
+        />
+      </figure>
+
+      <div class="prose">
+        <Content />
+      </div>
+
+      {(entry.data.repoUrl || entry.data.demoUrl) && (
+        <div style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
+          {entry.data.demoUrl && (
+            <a class="btn btn--primary" href={entry.data.demoUrl} target="_blank" rel="noopener noreferrer">
+              Live Demo ↗
+            </a>
+          )}
+          {entry.data.repoUrl && (
+            <a class="btn btn--ghost" href={entry.data.repoUrl} target="_blank" rel="noopener noreferrer">
+              Repository ↗
+            </a>
+          )}
+        </div>
+      )}
+    </div>
+  </section>
+</BaseLayout>

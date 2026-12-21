@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+---
+
+<BaseLayout
+  lang={lang}
+  title={isId ? 'Kontak — RAFA.' : 'Contact — RAFA.'}
+  description={isId ? 'Kontak dan tautan sosial Rafa.' : 'Contact and social links for Rafa.'}
+>
+  <section class="page-header">
+    <div class="container stack stack--lg">
+      <SectionLabel index="05" label={isId ? 'Kontak' : 'Contact'} />
+      <h1>{isId ? 'Kontak & Kolaborasi.' : 'Contact & Collaboration.'}</h1>
+      <p class="page-header__lead">
+        {
+          isId
+            ? 'Email publik dan profil sosial terverifikasi akan ditambahkan setelah dikonfirmasi oleh pemilik.'
+            : 'Public email and verified social profile URLs will be added after confirmation by the owner.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack stack--lg">
+      <div class="info-list">
+        <div class="info-row">
+          <span class="info-row__label">Email</span>
+          <span class="placeholder-tag">[Placeholder: Public Email]</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">GitHub</span>
+          <span class="placeholder-tag">[Placeholder: GitHub Profile URL]</span>
+        </div>
+        <div class="info-row">
+          <span class="info-row__label">Instagram / Social</span>
+          <span class="placeholder-tag">[Placeholder: Social Profile URL]</span>
+        </div>
+      </div>
+
+      <div class="callout-dark">
+        <span class="section-label">
+          <span class="section-label__index">Music</span>
+          <span>{isId ? 'Booking & Pertanyaan Musik' : 'Music & Bookings'}</span>
+        </span>
+        <p class="muted">
+          {
+            isId
+              ? 'Untuk booking DJ, kolaborasi musik, dan katalog rilisan, silakan kunjungi situs CANkZ.'
+              : 'For DJ bookings, music collaborations, and release catalogue, please visit CANkZ.'
+          }
+        </p>
+        <div>
+          <a
+            class="btn btn--ghost"
+            href="https://cankz.web.id"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            cankz.web.id ↗
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

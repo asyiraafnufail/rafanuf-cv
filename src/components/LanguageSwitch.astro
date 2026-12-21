@@ -1,0 +1,32 @@
+---
+import { getAlternatePath, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const currentPath = Astro.url.pathname;
+const enHref = getAlternatePath(currentPath, 'en');
+const idHref = getAlternatePath(currentPath, 'id');
+---
+
+<div class="lang-switch" role="group" aria-label="Language selection">
+  <a
+    class:list={['lang-switch__item', { 'lang-switch__item--active': lang === 'en' }]}
+    href={enHref}
+    hreflang="en"
+    aria-current={lang === 'en' ? 'page' : undefined}
+  >
+    EN
+  </a>
+  <span aria-hidden="true">/</span>
+  <a
+    class:list={['lang-switch__item', { 'lang-switch__item--active': lang === 'id' }]}
+    href={idHref}
+    hreflang="id"
+    aria-current={lang === 'id' ? 'page' : undefined}
+  >
+    ID
+  </a>
+</div>

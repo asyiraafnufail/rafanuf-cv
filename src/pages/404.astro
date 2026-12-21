@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import SectionLabel from '../components/SectionLabel.astro';
+---
+
+<BaseLayout
+  title="404 — Page Not Found · RAFA."
+  description="The requested page could not be found."
+  noindex={true}
+>
+  <section class="page-header">
+    <div class="container stack stack--lg">
+      <SectionLabel index="404" label="Not Found / Tidak Ditemukan" />
+      <h1>Page not found.</h1>
+      <p class="page-header__lead">
+        The page you are looking for doesn’t exist or may have moved.
+      </p>
+      <p class="bilingual-note" lang="id">
+        Halaman yang Anda cari tidak tersedia atau mungkin telah dipindahkan.
+      </p>
+      <div style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
+        <a class="btn btn--primary" href="/">Return Home (EN)</a>
+        <a class="btn btn--ghost" href="/id">Kembali ke Beranda (ID)</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

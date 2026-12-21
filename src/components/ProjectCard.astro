@@ -1,0 +1,38 @@
+---
+interface Props {
+  title: string;
+  category: string;
+  year: string;
+  summary: string;
+  href: string;
+  image?: string;
+  imageAlt?: string;
+  isPlaceholder?: boolean;
+}
+
+const {
+  title,
+  category,
+  year,
+  summary,
+  href,
+  image = '/images/abstract-study-01.svg',
+  imageAlt = 'Abstract geometric editorial study',
+  isPlaceholder = false,
+} = Astro.props;
+---
+
+<article class="project-card">
+  <a class="project-card__media" href={href} tabindex="-1" aria-hidden="true">
+    <img src={image} alt={imageAlt} width="1200" height="900" decoding="async" loading="lazy" />
+  </a>
+  <div class="project-card__meta">
+    <span>{category}</span>
+    <span>{year}</span>
+  </div>
+  <div class="stack">
+    <a class="project-card__title" href={href}>{title}</a>
+    <p class="muted">{summary}</p>
+    {isPlaceholder && <span class="placeholder-tag">[Placeholder Entry]</span>}
+  </div>
+</article>

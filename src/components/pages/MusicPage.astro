@@ -1,0 +1,89 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+---
+
+<BaseLayout
+  lang={lang}
+  title={isId ? 'Musik — RAFA.' : 'Music — RAFA.'}
+  description={
+    isId
+      ? 'Perjalanan musik dan ringkasan aktivitas. Katalog lengkap tersedia di CANkZ.'
+      : 'Music journey and activity overview. Full catalogue lives on CANkZ.'
+  }
+>
+  <section class="page-header">
+    <div class="container stack stack--lg">
+      <SectionLabel index="03" label={isId ? 'Musik' : 'Music'} />
+      <h1>{isId ? 'Suara & CANkZ.' : 'Sound & CANkZ.'}</h1>
+      <p class="page-header__lead">
+        {
+          isId
+            ? 'Halaman ini memberikan gambaran singkat aktivitas musik Rafa tanpa menduplikasi katalog penuh. Identitas artis, DJ set, rilisan, remix, dan booking berada di domain terpisah cankz.web.id.'
+            : 'This page offers a concise overview of Rafa’s music activity without duplicating the full catalogue. Artist identity, DJ sets, releases, remixes, and bookings live separately on cankz.web.id.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container stack stack--lg">
+      <div class="callout-dark">
+        <span class="section-label">
+          <span class="section-label__index">CANkZ</span>
+          <span>{isId ? 'Identitas Artis Terpisah' : 'Dedicated Artist Identity'}</span>
+        </span>
+        <h2>
+          {
+            isId
+              ? 'Jelajahi rilisan lengkap, DJ portfolio, dan booking di CANkZ.'
+              : 'Explore full releases, DJ portfolio, and bookings on CANkZ.'
+          }
+        </h2>
+        <p class="muted">
+          {
+            isId
+              ? 'DNS dan deployment cankz.web.id tetap independen dari rafanuf.cv.'
+              : 'DNS and deployment for cankz.web.id remain completely independent from rafanuf.cv.'
+          }
+        </p>
+        <div>
+          <a
+            class="btn btn--ghost"
+            href="https://cankz.web.id"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {isId ? 'Kunjungi cankz.web.id ↗' : 'Visit cankz.web.id ↗'}
+          </a>
+        </div>
+      </div>
+
+      <div class="stack">
+        <SectionLabel index="A" label={isId ? 'Rilisan Pilihan' : 'Selected Releases'} />
+        <div class="info-list">
+          <div class="info-row">
+            <span class="info-row__label">[YYYY]</span>
+            <span class="placeholder-tag">[Placeholder: Selected Release / Remix #1]</span>
+          </div>
+          <div class="info-row">
+            <span class="info-row__label">[YYYY]</span>
+            <span class="placeholder-tag">[Placeholder: Selected Release / Remix #2]</span>
+          </div>
+          <div class="info-row">
+            <span class="info-row__label">[YYYY]</span>
+            <span class="placeholder-tag">[Placeholder: Selected DJ Mix / Set]</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

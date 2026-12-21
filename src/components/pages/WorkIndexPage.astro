@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../SectionLabel.astro';
+import ProjectCard from '../ProjectCard.astro';
+import { localizePath, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const projects = await getCollection('projects');
+---
+
+<BaseLayout
+  lang={lang}
+  title={isId ? 'Karya — RAFA.' : 'Work — RAFA.'}
+  description={isId ? 'Proyek teknologi, coding, dan eksperimen kreatif.' : 'Technology, coding, and creative projects.'}
+>
+  <section class="page-header">
+    <div class="container stack stack--lg">
+      <SectionLabel index="02" label={isId ? 'Karya' : 'Work'} />
+      <h1>{isId ? 'Karya Pilihan.' : 'Selected Works.'}</h1>
+      <p class="page-header__lead">
+        {
+          isId
+            ? 'Proyek teknologi, eksperimen web, dan studi kreatif. Entri saat ini adalah placeholder hingga proyek nyata dikonfirmasi.'
+            : 'Technology projects, web experiments, and creative studies. Current entries are placeholders until real projects are confirmed.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container projects-grid">
+      {
+        projects.map((project) => (
+          <ProjectCard
+            title={isId ? project.data.titleId : project.data.title}
+            category={isId ? project.data.categoryId : project.data.category}
+            year={project.data.year}
+            summary={isId ? project.data.summaryId : project.data.summary}
+            href={localizePath(`/work/${project.id}`, lang)}
+            image={project.data.image}
+            imageAlt={project.data.imageAlt}
+            isPlaceholder={project.data.isPlaceholder}
+          />
+        ))
+      }
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,60 @@
+---
+import { localizePath, navLabels, uiStrings, type Lang } from '../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const labels = navLabels[lang];
+const t = uiStrings[lang];
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer__grid">
+      <div class="stack">
+        <a class="wordmark" href={localizePath('/', lang)}>
+          RAFA<span class="wordmark__dot">.</span>
+        </a>
+        <p class="muted">{t.brandLine}</p>
+        <p class="mono muted">{t.spaceSubtitle}</p>
+      </div>
+
+      <div class="stack">
+        <span class="mono muted">{t.navHeading}</span>
+        <ul class="site-footer__list">
+          <li><a class="nav-link" href={localizePath('/about', lang)}>{labels.about}</a></li>
+          <li><a class="nav-link" href={localizePath('/work', lang)}>{labels.work}</a></li>
+          <li><a class="nav-link" href={localizePath('/music', lang)}>{labels.music}</a></li>
+          <li><a class="nav-link" href={localizePath('/notes', lang)}>{labels.notes}</a></li>
+          <li><a class="nav-link" href={localizePath('/contact', lang)}>{labels.contact}</a></li>
+        </ul>
+      </div>
+
+      <div class="stack">
+        <span class="mono muted">{t.elsewhereHeading}</span>
+        <ul class="site-footer__list">
+          <li>
+            <a
+              class="nav-link"
+              href="https://cankz.web.id"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              {t.cankzLinkLabel}
+            </a>
+          </li>
+          <li><span class="placeholder-tag">[Placeholder: GitHub URL]</span></li>
+          <li><span class="placeholder-tag">[Placeholder: Public Email]</span></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="site-footer__bottom">
+      <span class="mono muted">© {year} RAFA.</span>
+      <span class="mono muted">{t.hostedNote}</span>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,54 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import SectionLabel from '../SectionLabel.astro';
+import { localizePath, type Lang } from '../../i18n/ui';
+
+interface Props {
+  lang?: Lang;
+}
+
+const { lang = 'en' } = Astro.props;
+const isId = lang === 'id';
+const notes = await getCollection('notes');
+---
+
+<BaseLayout
+  lang={lang}
+  title={isId ? 'Catatan — RAFA.' : 'Notes — RAFA.'}
+  description={isId ? 'Jurnal dan catatan belajar Rafa.' : 'Journal and learning notes by Rafa.'}
+>
+  <section class="page-header">
+    <div class="container stack stack--lg">
+      <SectionLabel index="04" label={isId ? 'Catatan' : 'Notes'} />
+      <h1>{isId ? 'Catatan & Jurnal.' : 'Notes & Journal.'}</h1>
+      <p class="page-header__lead">
+        {
+          isId
+            ? 'Dokumentasi proses belajar, catatan teknis, dan referensi kreatif. Entri saat ini adalah placeholder.'
+            : 'Learning logs, technical notes, and creative references. Current entries are placeholders.'
+        }
+      </p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <div class="notes-list">
+        {
+          notes.map((note) => (
+            <a class="note-row" href={localizePath(`/notes/${note.id}`, lang)}>
+              <span class="note-row__meta">
+                {note.data.date} · {isId ? note.data.categoryId : note.data.category}
+              </span>
+              <span class="note-row__title">{isId ? note.data.titleId : note.data.title}</span>
+              <span class="note-row__status">
+                {note.data.isPlaceholder && <span class="placeholder-tag">[Placeholder]</span>}
+              </span>
+            </a>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+</BaseLayout>
