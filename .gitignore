@@ -14,3 +14,7 @@ node_modules/
 npm-debug.log*
 yarn-debug.log*
 pnpm-debug.log*
+
+# Internal planning docs
+RAFA_Agent_Plan.md
+RAFA_Roadmap_2026.pdf
