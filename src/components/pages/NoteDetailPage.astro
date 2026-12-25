@@ -32,7 +32,27 @@ const summary = isId ? entry.data.summaryId : entry.data.summary;
   <section class="section">
     <div class="container">
       <div class="prose">
-        <Content />
+        {
+          isId && entry.data.sectionsId?.length ? (
+            entry.data.sectionsId.map((section) => (
+              <>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+                {section.bullets.length > 0 && (
+                  <ul>
+                    {section.bullets.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            ))
+          ) : (
+            <Content />
+          )
+        }
       </div>
     </div>
   </section>

@@ -13,6 +13,15 @@ isPlaceholder: false
 status: "Active"
 stack: ["Swift", "SwiftUI", "AppKit", "macOS"]
 repoUrl: "https://github.com/asyiraafnufail/ikinotch"
+sectionsId:
+  - heading: "Ringkasan"
+    paragraphs:
+      - "IkiNotch menghadirkan pengalaman virtual notch dan Dynamic Island yang ringan untuk Mac tanpa notch menggunakan framework native macOS (Swift, AppKit, dan SwiftUI)."
+  - heading: "Fokus"
+    bullets:
+      - "Nuansa native macOS dengan penggunaan resource yang ringan."
+      - "Dibangun langsung memakai framework Apple tanpa wrapper web yang berat."
+      - "Repositori open-source tersedia di GitHub."
 ---
 
 ## Overview

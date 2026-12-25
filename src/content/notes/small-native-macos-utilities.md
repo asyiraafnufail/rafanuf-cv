@@ -7,6 +7,16 @@ categoryId: "macOS / Swift"
 summary: "Why focused, lightweight tools like IkiNotch and CleanLock are a great way to practice Swift, AppKit, and SwiftUI."
 summaryId: "Mengapa alat kecil yang fokus seperti IkiNotch dan CleanLock jadi cara efektif untuk melatih Swift, AppKit, dan SwiftUI."
 isPlaceholder: false
+sectionsId:
+  - heading: "Mulai dari Kecil dan Spesifik"
+    paragraphs:
+      - "Platform besar sering macet sebelum sempat dirilis. Utilitas kecil dengan satu tujuan jelas jauh lebih mudah diselesaikan, diuji langsung di perangkat nyata, dan diperbaiki bertahap karena setiap fitur punya alasan langsung untuk ada."
+  - heading: "Dua Contoh"
+    bullets:
+      - "IkiNotch — mengeksplorasi interaksi virtual notch dan Dynamic Island di Mac non-notch dengan Swift, AppKit, dan SwiftUI."
+      - "CleanLock — alat zero-dependency yang dibuat khusus untuk mengunci keyboard, tombol media, dan Touch Bar saat membersihkan Mac."
+    paragraphs:
+      - "Menulis langsung dengan framework native Apple membuat utilitas ini tetap cepat, ringan, dan menyatu dengan perilaku asli macOS."
 ---
 
 ## Starting Small and Specific

@@ -14,6 +14,13 @@ status: "Live"
 stack: ["Next.js", "TypeScript"]
 repoUrl: "https://github.com/asyiraafnufail/dj-portfolio"
 demoUrl: "https://cankz.web.id"
+sectionsId:
+  - heading: "Ringkasan"
+    paragraphs:
+      - "cankz.web.id adalah ruang khusus untuk identitas artis, portofolio DJ, rilisan, remix, dan informasi booking Rafa."
+  - heading: "Strategi Domain"
+    paragraphs:
+      - "Memisahkan cankz.web.id dari rafanuf.cv memungkinkan identitas musik dan ruang teknologi/editorial personal berkembang secara independen tanpa saling mengganggu deployment maupun tampilan."
 ---
 
 ## Overview

@@ -13,6 +13,15 @@ isPlaceholder: false
 status: "Active"
 stack: ["Swift", "macOS"]
 repoUrl: "https://github.com/asyiraafnufail/clean-key"
+sectionsId:
+  - heading: "Ringkasan"
+    paragraphs:
+      - "CleanLock (clean-key) adalah utilitas native macOS zero-dependency yang fokus untuk mengunci sementara input keyboard, tombol media, dan Touch Bar agar kamu bisa membersihkan Mac tanpa menekan tombol secara tidak sengaja."
+  - heading: "Fokus"
+    bullets:
+      - "Utilitas satu tujuan tanpa dependensi eksternal."
+      - "Implementasi Swift native untuk macOS."
+      - "Kode sumber tersedia di GitHub."
 ---
 
 ## Overview

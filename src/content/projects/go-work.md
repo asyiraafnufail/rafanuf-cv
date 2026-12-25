@@ -13,6 +13,16 @@ isPlaceholder: false
 status: "Active"
 stack: ["Flutter", "Dart", "Supabase"]
 repoUrl: "https://github.com/asyiraafnufail/go-work"
+sectionsId:
+  - heading: "Ringkasan"
+    paragraphs:
+      - "go-work adalah monorepo untuk Employee Attendance & HR Management System yang mencakup Android, iOS, antarmuka Web Admin, dan backend Supabase."
+  - heading: "Pendekatan"
+    bullets:
+      - "Terstruktur sebagai monorepo yang menggabungkan aplikasi mobile (apps/mobile/), web admin, dan konfigurasi backend."
+      - "Dibangun dengan Flutter (Dart) dan Supabase."
+      - "Dirancang dengan target biaya infrastruktur Rp0/bulan memanfaatkan layanan Free Tier."
+      - "Kode sumber dan dokumentasi tersedia di GitHub."
 ---
 
 ## Overview

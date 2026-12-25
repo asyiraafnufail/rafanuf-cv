@@ -1,6 +1,12 @@
 import { defineCollection, z } from 'astro:content';
 import { glob } from 'astro/loaders';
 
+const localizedSection = z.object({
+  heading: z.string(),
+  paragraphs: z.array(z.string()).default([]),
+  bullets: z.array(z.string()).default([]),
+});
+
 const projects = defineCollection({
   loader: glob({ pattern: '**/*.md', base: './src/content/projects' }),
   schema: z.object({
@@ -19,6 +25,7 @@ const projects = defineCollection({
     stack: z.array(z.string()).default([]),
     repoUrl: z.string().url().optional(),
     demoUrl: z.string().url().optional(),
+    sectionsId: z.array(localizedSection).optional(),
   }),
 });
 
@@ -33,6 +40,7 @@ const notes = defineCollection({
     summary: z.string(),
     summaryId: z.string(),
     isPlaceholder: z.boolean().default(true),
+    sectionsId: z.array(localizedSection).optional(),
   }),
 });
 

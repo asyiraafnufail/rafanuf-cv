@@ -73,19 +73,39 @@ const summary = isId ? entry.data.summaryId : entry.data.summary;
       </figure>
 
       <div class="prose">
-        <Content />
+        {
+          isId && entry.data.sectionsId?.length ? (
+            entry.data.sectionsId.map((section) => (
+              <>
+                <h2>{section.heading}</h2>
+                {section.paragraphs.map((p) => (
+                  <p>{p}</p>
+                ))}
+                {section.bullets.length > 0 && (
+                  <ul>
+                    {section.bullets.map((item) => (
+                      <li>{item}</li>
+                    ))}
+                  </ul>
+                )}
+              </>
+            ))
+          ) : (
+            <Content />
+          )
+        }
       </div>
 
       {(entry.data.repoUrl || entry.data.demoUrl) && (
         <div style="display: flex; flex-wrap: wrap; gap: var(--space-4);">
           {entry.data.demoUrl && (
             <a class="btn btn--primary" href={entry.data.demoUrl} target="_blank" rel="noopener noreferrer">
-              Live Demo ↗
+              {isId ? 'Demo Langsung ↗' : 'Live Demo ↗'}
             </a>
           )}
           {entry.data.repoUrl && (
             <a class="btn btn--ghost" href={entry.data.repoUrl} target="_blank" rel="noopener noreferrer">
-              Repository ↗
+              {isId ? 'Repositori ↗' : 'Repository ↗'}
             </a>
           )}
         </div>
