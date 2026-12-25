@@ -23,13 +23,10 @@ const isId = lang === 'id';
       <p class="page-header__lead">
         {
           isId
-            ? 'Ruang ini memperkenalkan Rafa secara jujur sebagai mahasiswa IT, music producer/DJ, dan eksplorer kreatif yang masih terus belajar dan berkarya.'
-            : 'An honest introduction to Rafa as an IT student, music producer/DJ, and creative explorer learning and making in progress.'
+            ? 'Saya Rafa, mahasiswa Teknologi Informasi di Universitas Muhammadiyah Yogyakarta yang berbasis di Sleman. Ruang ini mendokumentasikan proses belajar dan karya di persimpangan teknologi dan musik.'
+            : 'I’m Rafa, an Information Technology student at Universitas Muhammadiyah Yogyakarta based in Sleman. This space documents learning and making at the intersection of technology and sound.'
         }
       </p>
-      <span class="placeholder-tag">
-        {isId ? '[Placeholder — menunggu konfirmasi biografi pemilik]' : '[Placeholder — awaiting owner biography]'}
-      </span>
     </div>
   </section>
 
@@ -39,7 +36,7 @@ const isId = lang === 'id';
       <div class="info-list">
         <div class="info-row">
           <span class="info-row__label">{isId ? 'Nama Publik' : 'Public Name'}</span>
-          <span>RAFA. <span class="placeholder-tag">[Placeholder: Full Name]</span></span>
+          <span>Rafa</span>
         </div>
         <div class="info-row">
           <span class="info-row__label">{isId ? 'Fokus' : 'Focus'}</span>
@@ -47,19 +44,25 @@ const isId = lang === 'id';
         </div>
         <div class="info-row">
           <span class="info-row__label">{isId ? 'Pendidikan' : 'Education'}</span>
-          <span class="placeholder-tag">[Placeholder: University / Program]</span>
+          <span>{isId ? 'Teknologi Informasi — Universitas Muhammadiyah Yogyakarta' : 'Information Technology — Universitas Muhammadiyah Yogyakarta'}</span>
         </div>
         <div class="info-row">
           <span class="info-row__label">{isId ? 'Lokasi' : 'Location'}</span>
-          <span class="placeholder-tag">[Placeholder: City / Country]</span>
+          <span>Sleman, Yogyakarta, Indonesia</span>
         </div>
         <div class="info-row">
-          <span class="info-row__label">{isId ? 'Tools & Skill' : 'Tools & Skills'}</span>
-          <span class="placeholder-tag">[Placeholder: Confirmed tools & stack]</span>
+          <span class="info-row__label">{isId ? 'Tools & Stack' : 'Tools & Stack'}</span>
+          <span>Swift (SwiftUI, AppKit) · TypeScript · Next.js · Astro · Flutter (Dart) · Supabase · Git &amp; GitHub · Cloudflare Pages · Vercel</span>
         </div>
         <div class="info-row">
-          <span class="info-row__label">{isId ? 'Linimasa' : 'Timeline'}</span>
-          <span class="placeholder-tag">[Placeholder: Milestones & activities]</span>
+          <span class="info-row__label">{isId ? 'Saat Ini' : 'Now'}</span>
+          <span>
+            {
+              isId
+                ? 'Mahasiswa Teknologi Informasi di UMY; membangun utilitas macOS, aplikasi web & mobile, dan mengeksplorasi produksi musik.'
+                : 'Information Technology student at UMY; building macOS utilities, web & mobile apps, and exploring music production.'
+            }
+          </span>
         </div>
       </div>
     </div>

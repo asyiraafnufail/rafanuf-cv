@@ -60,7 +60,7 @@ const notes = (await getCollection('notes')).slice(0, 3);
         </p>
         <div class="hero__meta">
           <span class="mono">IT Student · Music Producer / DJ</span>
-          <span class="placeholder-tag">{isId ? '[Placeholder: Lokasi]' : '[Placeholder: Location]'}</span>
+          <span class="mono muted">Sleman, Yogyakarta</span>
         </div>
       </div>
 
@@ -90,23 +90,21 @@ const notes = (await getCollection('notes')).slice(0, 3);
     <div class="container asymmetric-split">
       <div class="stack">
         <SectionLabel index="01" label={isId ? 'Pengantar' : 'Introduction'} />
-        <span class="placeholder-tag">
-          {isId ? '[Placeholder: Bio & Universitas]' : '[Placeholder: Bio & University]'}
-        </span>
+        <span class="mono muted">UMY · Sleman, ID</span>
       </div>
       <div class="stack stack--lg">
         <h2 id="intro-heading" class="intro-statement">
           {
             isId
-              ? 'Ruang independen untuk belajar secara terbuka, membangun eksperimen web, dan mendokumentasikan irisan antara kode dan suara.'
-              : 'An independent space for learning in public, building web experiments, and documenting the quiet overlap between code and sound.'
+              ? 'Ruang independen untuk belajar secara terbuka, membangun utilitas macOS, web, dan aplikasi mobile, serta mendokumentasikan irisan antara kode dan suara.'
+              : 'An independent space for learning in public, building macOS utilities, web and mobile apps, and documenting the quiet overlap between code and sound.'
           }
         </h2>
         <p class="muted">
           {
             isId
-              ? 'Alih-alih template CV generik, situs ini dirancang seperti jurnal editorial kecil. Biografi, pendidikan, dan tools yang terverifikasi akan ditambahkan setelah dikonfirmasi.'
-              : 'Instead of a generic CV template, this site is structured like a small editorial journal. Verified biography, education details, and tools will be published once confirmed.'
+              ? 'Saya Rafa, mahasiswa Teknologi Informasi di Universitas Muhammadiyah Yogyakarta yang berdomisili di Sleman. Di luar perkuliahan, saya bereksperimen dengan Swift, TypeScript, Flutter, dan produksi musik.'
+              : 'I’m Rafa, an Information Technology student at Universitas Muhammadiyah Yogyakarta based in Sleman. Outside coursework, I experiment with Swift, TypeScript, Flutter, and music production.'
           }
         </p>
         <div>
