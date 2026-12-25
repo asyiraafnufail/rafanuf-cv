@@ -1,5 +1,8 @@
 # Image Attribution
 
-- `abstract-study-01.svg` — Original project-authored abstract geometric SVG using the RAFA palette (`#F1EEE7`, `#191919`, `#C65A3A`, `#AAA69D`). Placeholder visual asset until owner photography is provided.
-- `abstract-study-02.svg` — Original project-authored abstract geometric SVG using the RAFA palette. Placeholder visual asset until owner photography is provided.
-- `abstract-study-03.svg` — Original project-authored abstract geometric SVG using the RAFA palette. Placeholder visual asset until owner photography is provided.
+- `project-ikinotch.webp` — Framed from `docs/screenshots/expanded-home.png` in Rafa's `asyiraafnufail/ikinotch` repository.
+- `project-cleanlock.webp` — Framed from `assets/screenshot-ready.png` in Rafa's `asyiraafnufail/clean-key` repository.
+- `project-gowork.webp` — Composed from `apps/mobile/assets/icon/app_icon.png` in Rafa's `asyiraafnufail/go-work` repository.
+- `project-cankz.webp` — Composed from `aset/logodj.png` in Rafa's `asyiraafnufail/dj-portfolio` repository.
+- `og-image.png` — Original `1200×630` social share card authored for `rafanuf.cv`.
+- `abstract-study-01.svg` / `abstract-study-02.svg` / `abstract-study-03.svg` — Original project-authored abstract geometric SVGs using the RAFA palette (`#F1EEE7`, `#191919`, `#C65A3A`, `#AAA69D`).
