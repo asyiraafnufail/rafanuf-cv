@@ -9,6 +9,24 @@ interface Props {
 
 const { lang = 'en' } = Astro.props;
 const isId = lang === 'id';
+
+const topEdits = [
+  {
+    index: '01',
+    title: 'Anthem 4 x Te Pego E Pa',
+    label: 'CANkZ Edit',
+  },
+  {
+    index: '02',
+    title: 'Empire State Of Girl',
+    label: 'CANkZ Edit',
+  },
+  {
+    index: '03',
+    title: 'If I Lose Myself vs Sempurna',
+    label: 'CANkZ Edit',
+  },
+];
 ---
 
 <BaseLayout
@@ -68,20 +86,34 @@ const isId = lang === 'id';
       </div>
 
       <div class="stack">
-        <SectionLabel index="A" label={isId ? 'Rilisan Pilihan' : 'Selected Releases'} />
-        <div class="info-list">
-          <div class="info-row">
-            <span class="info-row__label">[YYYY]</span>
-            <span class="placeholder-tag">[Placeholder: Selected Release / Remix #1]</span>
-          </div>
-          <div class="info-row">
-            <span class="info-row__label">[YYYY]</span>
-            <span class="placeholder-tag">[Placeholder: Selected Release / Remix #2]</span>
-          </div>
-          <div class="info-row">
-            <span class="info-row__label">[YYYY]</span>
-            <span class="placeholder-tag">[Placeholder: Selected DJ Mix / Set]</span>
-          </div>
+        <SectionLabel index="A" label={isId ? 'Top 3 Editan Pilihan' : 'Top 3 Selected Edits'} />
+        <div class="notes-list">
+          {
+            topEdits.map((edit) => (
+              <a
+                class="note-row"
+                href="https://cankz.web.id/songs"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span class="note-row__meta">
+                  {edit.index} · {edit.label}
+                </span>
+                <span class="note-row__title">{edit.title}</span>
+                <span class="note-row__status mono muted">CANkZ ↗</span>
+              </a>
+            ))
+          }
+        </div>
+        <div>
+          <a
+            class="btn btn--link"
+            href="https://cankz.web.id/songs"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            {isId ? 'Lihat semua editan di CANkZ ↗' : 'View all edited songs on CANkZ ↗'}
+          </a>
         </div>
       </div>
     </div>

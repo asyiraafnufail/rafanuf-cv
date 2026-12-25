@@ -23,8 +23,8 @@ const isId = lang === 'id';
       <p class="page-header__lead">
         {
           isId
-            ? 'Email publik dan profil sosial terverifikasi akan ditambahkan setelah dikonfirmasi oleh pemilik.'
-            : 'Public email and verified social profile URLs will be added after confirmation by the owner.'
+            ? 'Terbuka untuk kolaborasi, diskusi proyek, atau sekadar menyapa melalui email, GitHub, maupun Instagram.'
+            : 'Open for collaborations, project inquiries, or a quick conversation via email, GitHub, or Instagram.'
         }
       </p>
     </div>
@@ -35,7 +35,9 @@ const isId = lang === 'id';
       <div class="info-list">
         <div class="info-row">
           <span class="info-row__label">Email</span>
-          <span class="placeholder-tag">[Placeholder: Public Email]</span>
+          <a class="nav-link" href="mailto:asyiraaf4@gmail.com">
+            asyiraaf4@gmail.com
+          </a>
         </div>
         <div class="info-row">
           <span class="info-row__label">GitHub</span>
@@ -49,8 +51,15 @@ const isId = lang === 'id';
           </a>
         </div>
         <div class="info-row">
-          <span class="info-row__label">Instagram / Social</span>
-          <span class="placeholder-tag">[Placeholder: Social Profile URL]</span>
+          <span class="info-row__label">Instagram</span>
+          <a
+            class="nav-link"
+            href="https://instagram.com/rafanuf"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            @rafanuf ↗
+          </a>
         </div>
       </div>
 
