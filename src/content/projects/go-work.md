@@ -6,8 +6,8 @@ categoryId: "Mobile / Full-Stack"
 year: "2026"
 summary: "Employee Attendance & HR Management System monorepo for Android, iOS, Web Admin, and Supabase targeting Rp0/month on Free Tier."
 summaryId: "Monorepo sistem absensi karyawan & manajemen HR untuk Android, iOS, Web Admin, dan Supabase dengan target biaya Rp0/bulan di Free Tier."
-image: "/images/abstract-study-03.svg"
-imageAlt: "Abstract layered geometry representing go-work"
+image: "/images/project-gowork.webp"
+imageAlt: "go-work mobile attendance app icon and editorial frame"
 featured: true
 isPlaceholder: false
 status: "Active"

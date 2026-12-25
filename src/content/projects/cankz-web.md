@@ -6,8 +6,8 @@ categoryId: "Web / Musik"
 year: "2026"
 summary: "Dedicated artist identity, DJ portfolio, and music catalogue hosted independently at cankz.web.id, built with Next.js and TypeScript."
 summaryId: "Identitas artis, portofolio DJ, dan katalog musik terpisah di cankz.web.id, dibangun dengan Next.js dan TypeScript."
-image: "/images/abstract-study-02.svg"
-imageAlt: "Dark abstract wave composition representing CANkZ"
+image: "/images/project-cankz.webp"
+imageAlt: "CANkZ artist and DJ logo on dark editorial canvas"
 featured: true
 isPlaceholder: false
 status: "Live"

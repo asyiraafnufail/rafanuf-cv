@@ -6,8 +6,8 @@ categoryId: "macOS / Swift"
 year: "2026"
 summary: "A lightweight, zero-dependency native macOS utility to lock your keyboard, media keys, and Touch Bar while cleaning your Mac."
 summaryId: "Utilitas native macOS zero-dependency yang ringan untuk mengunci keyboard, tombol media, dan Touch Bar saat membersihkan Mac."
-image: "/images/abstract-study-01.svg"
-imageAlt: "Abstract geometric study representing CleanLock"
+image: "/images/project-cleanlock.webp"
+imageAlt: "CleanLock macOS keyboard lock utility screenshot"
 featured: false
 isPlaceholder: false
 status: "Active"
