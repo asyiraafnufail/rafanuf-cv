@@ -7,7 +7,7 @@ year: "2026"
 summary: "A lightweight, native macOS virtual notch and Dynamic Island utility for non-notch Macs built with Swift, AppKit, and SwiftUI."
 summaryId: "Utilitas virtual notch dan Dynamic Island native yang ringan untuk Mac tanpa notch, dibangun dengan Swift, AppKit, dan SwiftUI."
 image: "/images/project-ikinotch.webp"
-imageAlt: "IkiNotch macOS expanded virtual notch interface screenshot"
+imageAlt: "IkiNotch app icon on dark editorial canvas"
 featured: true
 isPlaceholder: false
 status: "Active"
