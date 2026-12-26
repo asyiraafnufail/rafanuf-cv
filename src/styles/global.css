@@ -20,6 +20,7 @@ body {
   min-height: 100dvh;
   display: flex;
   flex-direction: column;
+  overflow-x: clip;
   background-color: var(--color-paper);
   color: var(--color-ink);
 }
@@ -43,6 +44,7 @@ h4 {
   font-weight: 500;
   letter-spacing: -0.025em;
   line-height: var(--leading-snug);
+  overflow-wrap: break-word;
   margin: 0;
 }
 
@@ -62,12 +64,14 @@ h3 {
 p {
   margin: 0;
   max-width: var(--measure);
+  overflow-wrap: break-word;
 }
 
 a {
   color: inherit;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.22em;
+  overflow-wrap: break-word;
 }
 
 :focus-visible {
