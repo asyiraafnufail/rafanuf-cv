@@ -8,7 +8,7 @@ summary: "Dedicated artist identity, DJ portfolio, and music catalogue hosted in
 summaryId: "Identitas artis, portofolio DJ, dan katalog musik terpisah di cankz.web.id, dibangun dengan Next.js dan TypeScript."
 image: "/images/project-cankz.webp"
 imageAlt: "CANKZ artist and DJ logo on dark editorial canvas"
-featured: true
+featured: false
 isPlaceholder: false
 status: "Live"
 stack: ["Next.js", "TypeScript"]
