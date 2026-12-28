@@ -73,6 +73,7 @@ const notes = (await getCollection('notes')).slice(0, 3);
             height="900"
             decoding="async"
             loading="eager"
+            fetchpriority="high"
           />
         </div>
         <figcaption class="hero__caption">
