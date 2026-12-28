@@ -16,9 +16,31 @@ const { Content } = await render(entry);
 const title = isId ? entry.data.titleId : entry.data.title;
 const category = isId ? entry.data.categoryId : entry.data.category;
 const summary = isId ? entry.data.summaryId : entry.data.summary;
+const siteOrigin = Astro.site?.toString().replace(/\/$/, '') ?? 'https://rafanuf.cv';
+const pageUrl = `${siteOrigin}${localizePath(`/notes/${entry.id}`, lang)}`;
+const jsonLd = [
+  {
+    '@type': 'BlogPosting',
+    headline: title,
+    description: summary,
+    datePublished: `${entry.data.date}-01`,
+    inLanguage: lang,
+    image: `${siteOrigin}/images/og-image.png`,
+    mainEntityOfPage: pageUrl,
+    author: { '@id': `${siteOrigin}/#person` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'RAFA.', item: `${siteOrigin}${localizePath('/', lang)}` },
+      { '@type': 'ListItem', position: 2, name: isId ? 'Catatan' : 'Notes', item: `${siteOrigin}${localizePath('/notes', lang)}` },
+      { '@type': 'ListItem', position: 3, name: title, item: pageUrl },
+    ],
+  },
+];
 ---
 
-<BaseLayout lang={lang} title={`${title} — RAFA.`} description={summary} ogType="article">
+<BaseLayout lang={lang} title={`${title} — RAFA.`} description={summary} ogType="article" jsonLd={jsonLd}>
   <section class="page-header">
     <div class="container stack stack--lg">
       <a class="btn btn--link" href={localizePath('/notes', lang)}>{t.backToNotes}</a>

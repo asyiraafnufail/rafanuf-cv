@@ -22,6 +22,7 @@ interface Props {
   ogImage?: string;
   ogImageAlt?: string;
   noindex?: boolean;
+  jsonLd?: Record<string, unknown> | Array<Record<string, unknown>>;
 }
 
 const {
@@ -32,6 +33,7 @@ const {
   ogImage = '/images/og-image.png',
   ogImageAlt = 'RAFA. — Making things. Making sounds. Making sense.',
   noindex = false,
+  jsonLd,
 } = Astro.props;
 
 const t = uiStrings[lang];
@@ -42,6 +44,46 @@ const enUrl = `${siteOrigin}${getAlternatePath(Astro.url.pathname, 'en')}`;
 const idUrl = `${siteOrigin}${getAlternatePath(Astro.url.pathname, 'id')}`;
 const absoluteOgImage = ogImage.startsWith('http') ? ogImage : `${siteOrigin}${ogImage}`;
 const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
+const ogLocaleAlternate = lang === 'id' ? 'en_US' : 'id_ID';
+
+const baseGraph: Array<Record<string, unknown>> = [
+  {
+    '@type': 'Person',
+    '@id': `${siteOrigin}/#person`,
+    name: 'Rafa',
+    alternateName: 'RAFA.',
+    url: siteOrigin,
+    homeLocation: {
+      '@type': 'Place',
+      name: 'Sleman, Yogyakarta, Indonesia',
+    },
+    affiliation: {
+      '@type': 'CollegeOrUniversity',
+      name: 'Universitas Muhammadiyah Yogyakarta',
+    },
+    sameAs: [
+      'https://github.com/asyiraafnufail',
+      'https://instagram.com/rafanuf',
+      'https://cankz.web.id',
+    ],
+  },
+  {
+    '@type': 'WebSite',
+    '@id': `${siteOrigin}/#website`,
+    name: 'RAFA.',
+    url: siteOrigin,
+    description: 'Personal digital space at the intersection of technology, music, and creative exploration.',
+    inLanguage: ['en', 'id'],
+    publisher: { '@id': `${siteOrigin}/#person` },
+  },
+];
+
+const extraNodes = jsonLd ? (Array.isArray(jsonLd) ? jsonLd : [jsonLd]) : [];
+const schemaPayload = {
+  '@context': 'https://schema.org',
+  '@graph': [...baseGraph, ...extraNodes],
+};
+const serializedSchema = JSON.stringify(schemaPayload).replace(/</g, '\\u003c');
 ---
 
 <!doctype html>
@@ -50,9 +92,11 @@ const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content={description} />
+    <meta name="author" content="Rafa" />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large'} />
     <meta name="theme-color" content="#F1EEE7" />
-    {noindex && <meta name="robots" content="noindex" />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="sitemap" href="/sitemap.xml" />
     <link rel="canonical" href={canonicalUrl} />
     <link rel="alternate" hreflang="en" href={enUrl} />
     <link rel="alternate" hreflang="id" href={idUrl} />
@@ -63,6 +107,7 @@ const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
     <meta property="og:description" content={description} />
     <meta property="og:url" content={canonicalUrl} />
     <meta property="og:locale" content={ogLocale} />
+    <meta property="og:locale:alternate" content={ogLocaleAlternate} />
     <meta property="og:image" content={absoluteOgImage} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
@@ -71,6 +116,7 @@ const ogLocale = lang === 'id' ? 'id_ID' : 'en_US';
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={absoluteOgImage} />
+    {!noindex && <script type="application/ld+json" set:html={serializedSchema} />}
     <title>{title}</title>
   </head>
   <body>

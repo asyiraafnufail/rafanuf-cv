@@ -44,8 +44,26 @@ for (const file of htmlFiles) {
   for (const lang of ['en', 'id', 'x-default']) {
     if (!html.includes(`hreflang="${lang}"`)) fail(rel, `missing hreflang=${lang}`);
   }
-  if (is404 && !/<meta name="robots" content="noindex"/.test(html)) {
+  if (is404 && !/<meta name="robots" content="noindex/.test(html)) {
     fail(rel, '404 page missing noindex');
+  }
+  if (!is404) {
+    if (!html.includes('<link rel="sitemap" href="/sitemap.xml"')) {
+      fail(rel, 'missing sitemap discovery link');
+    }
+    const ldMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/);
+    if (!ldMatch) {
+      fail(rel, 'missing JSON-LD structured data');
+    } else {
+      try {
+        const parsed = JSON.parse(ldMatch[1]);
+        if (parsed['@context'] !== 'https://schema.org') {
+          fail(rel, 'JSON-LD missing @context schema.org');
+        }
+      } catch {
+        fail(rel, 'invalid JSON-LD syntax');
+      }
+    }
   }
 
   // Accessibility & CLS
@@ -107,6 +125,9 @@ const sitemapCount = (sitemap.match(/<loc>/g) || []).length;
 const publicPages = htmlFiles.length - 1; // exclude 404.html
 if (sitemapCount !== publicPages) {
   fail('sitemap.xml', `expected ${publicPages} URLs, found ${sitemapCount}`);
+}
+if (!sitemap.includes('xmlns:xhtml="http://www.w3.org/1999/xhtml"') || !sitemap.includes('hreflang="x-default"')) {
+  fail('sitemap.xml', 'missing bilingual xhtml:link hreflang annotations');
 }
 
 const summary = {
