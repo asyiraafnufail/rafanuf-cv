@@ -8,7 +8,8 @@ summary: "A lightweight, zero-dependency native macOS utility to lock your keybo
 summaryId: "Utilitas native macOS zero-dependency yang ringan untuk mengunci keyboard, tombol media, dan Touch Bar saat membersihkan Mac."
 image: "/images/project-cleanlock.webp"
 imageAlt: "CleanLock app icon on warm paper editorial canvas"
-featured: true
+featured: false
+order: 6
 isPlaceholder: false
 status: "Active"
 stack: ["Swift", "macOS"]

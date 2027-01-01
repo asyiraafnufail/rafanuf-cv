@@ -20,6 +20,7 @@ const projects = defineCollection({
     image: z.string(),
     imageAlt: z.string(),
     featured: z.boolean().default(false),
+    order: z.number().default(99),
     isPlaceholder: z.boolean().default(true),
     status: z.string().default('Placeholder'),
     stack: z.array(z.string()).default([]),

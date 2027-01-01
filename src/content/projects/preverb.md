@@ -8,7 +8,8 @@ summary: "Auto reverse reverb swell (pre-verb) VST3 & Standalone audio plugin fo
 summaryId: "Plugin audio VST3 & Standalone untuk auto reverse reverb swell (pre-verb) di FL Studio Windows x64, dibangun dengan C++20 dan JUCE 8."
 image: "/images/project-preverb.webp"
 imageAlt: "PreVerb plugin icon on dark editorial canvas"
-featured: true
+featured: false
+order: 4
 isPlaceholder: false
 status: "v1.0.0"
 stack: ["C++20", "JUCE 8", "VST3", "DSP"]

@@ -8,7 +8,8 @@ summary: "Minimalist, 100% offline-first DJ companion for harmonic mixing (24-ke
 summaryId: "Aplikasi pendamping DJ minimalis 100% offline-first untuk harmonic mixing (Camelot Wheel 24-key) dan pencatatan lagu cepat, dibangun dengan Flutter, Riverpod, dan Drift."
 image: "/images/project-djneed.webp"
 imageAlt: "DJNeed app icon on dark editorial canvas"
-featured: true
+featured: false
+order: 5
 isPlaceholder: false
 status: "v1.0.0"
 stack: ["Flutter", "Dart", "Riverpod", "Drift (SQLite)"]

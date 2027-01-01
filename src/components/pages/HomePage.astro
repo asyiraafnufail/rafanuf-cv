@@ -12,7 +12,7 @@ interface Props {
 const { lang = 'en' } = Astro.props;
 const isId = lang === 'id';
 
-const projects = await getCollection('projects');
+const projects = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featuredProjects = projects.filter((p) => p.data.featured).slice(0, 3);
 const leadProject = featuredProjects[0];
 const sideProjects = featuredProjects.slice(1, 3);
@@ -104,8 +104,8 @@ const notes = (await getCollection('notes')).slice(0, 3);
         <p class="muted">
           {
             isId
-              ? 'Saya Rafa, mahasiswa Teknologi Informasi di Universitas Muhammadiyah Yogyakarta yang berdomisili di Sleman. Di luar perkuliahan, saya bereksperimen dengan Swift, TypeScript, Flutter, dan produksi musik.'
-              : 'I’m Rafa, an Information Technology student at Universitas Muhammadiyah Yogyakarta based in Sleman. Outside coursework, I experiment with Swift, TypeScript, Flutter, and music production.'
+              ? 'Saya Rafa, mahasiswa Teknologi Informasi di Universitas Muhammadiyah Yogyakarta yang berdomisili di Sleman. Di luar perkuliahan, saya bereksperimen dengan Rust, C++, Swift, TypeScript, Flutter, dan produksi musik.'
+              : 'I’m Rafa, an Information Technology student at Universitas Muhammadiyah Yogyakarta based in Sleman. Outside coursework, I experiment with Rust, C++, Swift, TypeScript, Flutter, and music production.'
           }
         </p>
         <div>
